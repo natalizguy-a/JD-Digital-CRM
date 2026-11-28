@@ -21,6 +21,7 @@
 | Quinn | Free AI models can be retired | Fallback chain gpt-oss-120b → llama-3.3-70b → gpt-oss-20b → llama-3.1-8b, tested with a fake "decommissioned" error |
 | Ada (accessibility) | Pipeline relied on drag-and-drop and color | Stage names in text on every column and chip; ← → buttons with labels; 44 px targets |
 | Pip (PWA) | Risk of stale app after deploys | Network-first for navigations, `Cache-Control: no-cache` for `sw.js`, never cache `/api` |
+| Quinn (QA, live test) | "Failed to fetch" when the browser called Overpass directly | Moved the search to `/api/find` (server-side, User-Agent, mirrors, 6-hour cache); test added |
 | Iris (AI) | Model could invent contact names | Prompts restricted to the lead's own data; unknowns become [placeholders] |
 
 ## What still needs a human (Natalie)

@@ -21,10 +21,14 @@ globalThis.fetch = async (url, init = {}) => {
     commits.push({ url, body: JSON.parse(init.body) });
     return new Response(JSON.stringify({ commit: { sha: "c1", html_url: "https://github.com/x/commit/c1" } }));
   }
+  if (url.includes("overpass")) {
+    if (url.includes("overpass-api.de")) return new Response("busy", { status: 504 });
+    return new Response(JSON.stringify({ elements: [{ type: "node", id: 7, tags: { name: "Fresh Pond Day Camp", "addr:street": "Huron Ave" } }, { type: "node", id: 8, tags: {} }] }));
+  }
   throw new Error("unexpected fetch " + url);
 };
 const load = async (n) => (await import(`../netlify/functions/${n}.mjs`)).default;
-const [ai, agents, propose, approve, file] = await Promise.all(["ai", "agents", "propose", "approve", "file"].map(load));
+const [ai, agents, propose, approve, file, find] = await Promise.all(["ai", "agents", "propose", "approve", "file", "find"].map(load));
 const req = (body, token) => new Request("http://x/api/t", { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(body) });
 
 // AI: needs sign-in
@@ -55,6 +59,12 @@ r = await approve(req({ summary: "Change tip", files: [{ path: "web/src/content/
 assert.equal(r.status, 200);
 assert.equal(commits.length, 1); assert.equal(commits[0].body.sha, "abc"); assert.equal(commits[0].body.branch, "main");
 assert.ok(commits[0].body.message.includes("approved by admin@x.dev"));
+// find: signed-in only, mirror fallback, mapping, bad input
+assert.equal((await find(req({ town: "Cambridge", category: "camps" }))).status, 401);
+r = await find(req({ town: "Cambridge", category: "camps" }, "tok-user"));
+p = await r.json();
+assert.equal(r.status, 200); assert.equal(p.results.length, 1); assert.equal(p.results[0].osm_id, "node/7"); assert.equal(p.results[0].segment, "camp");
+assert.equal((await find(req({ town: "Nowhere", category: "camps" }, "tok-user"))).status, 400);
 // missing key
 delete process.env.GROQ_API_KEY;
 assert.equal((await ai(req({ task: "call_script", lead: { organization: "A" } }, "tok-user"))).status, 503);

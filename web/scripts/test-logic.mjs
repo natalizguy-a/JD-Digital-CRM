@@ -1,7 +1,7 @@
 // Unit tests for the CRM's pure logic (scoring, funnel, CPL, Overpass mapping, CSV, diff).
 import assert from "node:assert";
 import { scoreLead, cpl, funnel, osmToLead, toCSV, parseCSV, lineDiff, STAGES } from "../src/lib/core.js";
-import { buildQuery } from "../src/lib/overpass.js";
+import { buildQuery } from "../src/lib/osm-query.js";
 
 assert.equal(scoreLead({ need: 4, budget: 2, city: "Cambridge" }), 9);
 assert.equal(scoreLead({ need: 9, budget: 9, city: "Somerville" }), 9, "clamped need 4 + budget 3 + Boston area 2");

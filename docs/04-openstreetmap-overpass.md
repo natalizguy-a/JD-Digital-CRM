@@ -1,7 +1,7 @@
 # 04 · Finding local businesses: OpenStreetMap Overpass API (free, no key)
 
 ## Why Overpass
-It is a read-only API over OpenStreetMap data, free, with no key or sign-up, and works from the browser. Good coverage of shops, clinics, schools, kindergartens, community centres and offices with names, addresses, websites and phone numbers when mappers added them.
+It is a read-only API over OpenStreetMap data, free, with no key or sign-up. The app runs the query in a Netlify Function (`/api/find`), which identifies the app with a User-Agent, tries public mirrors if the main server is busy, and caches each town + category for 6 hours (QA found that browsers could not always reach the server directly). Good coverage of shops, clinics, schools, kindergartens, community centres and offices with names, addresses, websites and phone numbers when mappers added them.
 
 ## Endpoint and query
 `POST https://overpass-api.de/api/interpreter` with `data=<Overpass QL>`.

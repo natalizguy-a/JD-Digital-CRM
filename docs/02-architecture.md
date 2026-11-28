@@ -18,7 +18,7 @@
 - **Static front end + Supabase** means no servers to run, and the free tiers cover one user easily.
 - **Row level security** (RLS) keeps every row private to its owner even though the browser talks to the database directly with the publishable key.
 - **Netlify Functions** hold the only secrets (Groq key, GitHub token) and check the Supabase access token **and** the `super_admin` role on every privileged request.
-- **Overpass** is called from the browser because it is public, keyless and CORS-enabled; results are saved as leads so the same search isn't repeated.
+- **Overpass** is called from a Netlify Function (`/api/find`) with mirror fallback and a 6-hour cache; results are saved as leads so the same search isn't repeated.
 - **Free AI**: Groq's OpenAI-compatible API, with model fallbacks (see 09).
 
 ## Folders
