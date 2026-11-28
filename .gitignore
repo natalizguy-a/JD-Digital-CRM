@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+web/src/generated/
+web/netlify/lib/generated/
+.netlify/
+.env
+private/
+*.local.csv

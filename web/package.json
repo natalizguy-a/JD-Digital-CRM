@@ -1,0 +1,27 @@
+{
+  "name": "jd-digital-crm-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JD Digital CRM: React PWA + Supabase + Netlify Functions (Groq, GitHub).",
+  "scripts": {
+    "team": "node scripts/build-team.mjs",
+    "dev": "npm run team && vite",
+    "build": "npm run team && vite build",
+    "preview": "vite preview",
+    "test": "npm run build && node scripts/test-logic.mjs && node scripts/test-functions.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@supabase/supabase-js": "^2.49.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "gray-matter": "^4.0.3",
+    "vite": "^7.0.0"
+  }
+}

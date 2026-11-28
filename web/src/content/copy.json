@@ -1,0 +1,14 @@
+{
+  "brand": "JD Digital CRM",
+  "tagline": "Find local businesses, call the right person, and track every lead to a signed client.",
+  "landing_points": [
+    "Find camps, schools, clinics, studios and startups in Cambridge and Greater Boston, free, from OpenStreetMap.",
+    "A sales funnel from New to Won, with a lead score that tells you whom to call first.",
+    "AI call scripts, first emails and proposal outlines written from each lead's details.",
+    "Campaign tracking with cost per lead, and an organic social planner."
+  ],
+  "today_empty": "Nothing due today. Find new businesses or add a lead to start your day.",
+  "today_tip": "Tip: call leads with a score of 7 or more first, and log every call so the follow-up date is set for you.",
+  "find_hint": "Search one category at a time. Results come from OpenStreetMap; check each business's website before you call.",
+  "agents_intro": "Talk to the software team that built this app. Ask a question, or propose a change: you'll see the diff, and nothing is committed until you click Approve."
+}

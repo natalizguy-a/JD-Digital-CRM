@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How it works · JD Digital CRM</title><link rel="icon" href="/icons/icon.svg"><link rel="stylesheet" href="/pages.css"></head>
+<body><main>
+<p class="top"><a href="/">← JD Digital CRM</a><a href="/resources.html">Resources</a></p>
+<h1>How JD Digital CRM was built by an AI agent team</h1>
+<p class="lede">ISM 6427C Business Innovation with AI (FAU, Fall 2026), End of Term Project: "Build Any App With Your Own AI Agent Team", following Dr. Lee's 16-step guide.</p>
+<div class="card"><b>The app:</b> a CRM for JD Digital Marketing. Find camps, schools, clinics, studios and startups in Cambridge and Greater Boston (free OpenStreetMap data), score them, track them through a funnel from New to Won, log every call, get AI call scripts and first emails, track client campaigns (cost per lead) and plan organic social posts. Installable on a phone. Login with email or Google, and an <b>Agents</b> page where the super admin talks to the software team and approves changes to the live app.</div>
+<h2>The steps</h2>
+<ol>
+<li><b>Idea + free API:</b> CRM (course idea #5) + OpenStreetMap Overpass (no key) + Groq (free AI) + Supabase (free auth and database).</li>
+<li><b>GitHub repository</b> and <b>Claude Code</b> (Opus 5.5, medium effort).</li>
+<li><b>Research from official docs</b> into <code>docs/</code>: Supabase Auth and RLS, Overpass usage policy, PWA (MDN, web.dev), Netlify Functions limits, GitHub contents API, security (OWASP), accessibility (WCAG 2.2).</li>
+<li><b>Roles:</b> a 21-agent software team in <code>docs/expert-roster.md</code>, including the required orchestrator, meta agent, architect, API expert, PWA expert, security expert, agent-console engineer, the Apple-style UI (Sable) and UX (Wren) designers, QA and a Netlify engineer, plus Supabase auth, database, AI integration, frontend, accessibility, writer, product, funnel, analytics and social experts.</li>
+<li><b>Agents and skills:</b> <code>.claude/agents/</code> (21) and <code>.claude/skills/</code> (26), plus <code>CLAUDE.md</code>.</li>
+<li><b>Knowledge folders:</b> <code>knowledge/&lt;agent&gt;/docs</code> and <code>examples/</code>, with sources; every agent reads its folder first.</li>
+<li><b>Brains and personalities:</b> opus / sonnet / haiku per job (<code>docs/agent-brains.md</code>).</li>
+<li><b>Talk to the agents before building:</b> the architect, API, security and PWA experts were interviewed (<code>docs/agent-interviews.md</code>).</li>
+<li><b>Login:</b> Supabase email + password, Continue with Google, a <code>profiles</code> table with a role, and one <code>super_admin</code>.</li>
+<li><b>Build:</b> the orchestrator ran the experts in waves with peer reviews (<code>docs/build-plan.md</code>).</li>
+<li><b>Deploy:</b> Netlify from GitHub; secrets only in Netlify environment variables.</li>
+<li><b>Keep improving:</b> on the Agents page, ask an agent for a change, review the diff, click Approve → GitHub commit → Netlify redeploys.</li>
+</ol>
+<h2>Architecture</h2>
+<pre>Browser / installed PWA (React)
+  ├─ supabase-js (publishable key) ──► Supabase Auth + Postgres (row level security: each user sees only their rows)
+  ├─ fetch /api/* + access token ───► Netlify Functions ──► Groq AI (GROQ_API_KEY) · GitHub (GITHUB_TOKEN, super admin only)
+  └─ Find businesses ──────────────► OpenStreetMap Overpass API (free, no key)</pre>
+<h2>Security in one table</h2>
+<table><tr><th>Rule</th><th>How</th></tr>
+<tr><td>Your data is private</td><td>RLS on every table; tested with two users</td></tr>
+<tr><td>Only the owner changes the app</td><td>Agents, propose and approve check <code>super_admin</code> on the server; users can't change their own role</td></tr>
+<tr><td>No secrets in the browser</td><td>AI and GitHub keys live only in Netlify; the browser has the public Supabase key</td></tr>
+<tr><td>Safe commits</td><td>Fine-grained token for one repo; path allow-list; diff before Approve</td></tr></table>
+<p><a href="https://github.com/natalizguy-a/JD-Digital-CRM">Source code on GitHub</a></p>
+</main></body></html>

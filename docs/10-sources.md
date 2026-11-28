@@ -1,0 +1,24 @@
+# 10 · Sources (read November 27, 2026)
+
+- Supabase Auth: https://supabase.com/docs/guides/auth
+- Supabase Google login: https://supabase.com/docs/guides/auth/social-login/auth-google
+- Supabase redirect URLs: https://supabase.com/docs/guides/auth/redirect-urls
+- Supabase RLS: https://supabase.com/docs/guides/database/postgres/row-level-security
+- Supabase API keys: https://supabase.com/docs/guides/api/api-keys
+- supabase-js reference: https://supabase.com/docs/reference/javascript/introduction
+- Overpass API wiki: https://wiki.openstreetmap.org/wiki/Overpass_API
+- Overpass manual: https://dev.overpass-api.de/overpass-doc/en/preface/commons.html
+- OSM copyright: https://www.openstreetmap.org/copyright
+- MDN PWAs: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps
+- web.dev Learn PWA: https://web.dev/learn/pwa/
+- GitHub REST contents: https://docs.github.com/en/rest/repos/contents
+- GitHub fine-grained tokens: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+- Netlify Functions API: https://docs.netlify.com/functions/api/
+- Netlify background functions: https://docs.netlify.com/build/functions/background-functions/
+- Groq docs: https://console.groq.com/docs
+- OWASP Top 10: https://owasp.org/www-project-top-ten/
+- WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- Apple HIG: https://developer.apple.com/design/human-interface-guidelines
+- FTC CAN-SPAM guide: https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
+- Claude Code subagents: https://code.claude.com/docs/en/sub-agents · skills: https://code.claude.com/docs/en/skills
+- Vibe Coding API Directory (where the API was chosen): https://mcp-api.netlify.app/
