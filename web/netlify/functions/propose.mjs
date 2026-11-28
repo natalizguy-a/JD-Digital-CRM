@@ -39,7 +39,10 @@ ${current ? `Current content of ${target}:\n${current}` : ""}`;
   }));
   const problems = files.map((f) => checkPath(f.path) || (Buffer.byteLength(f.content) > MAX_BYTES ? `${f.path} is too large.` : null)).filter(Boolean);
   for (const f of files) {
-    if (f.path.endsWith(".json")) { try { JSON.parse(f.content); } catch { problems.push(`${f.path} is not valid JSON.`); } }
+    if (f.path.endsWith(".json")) {
+      try { f.content = JSON.stringify(JSON.parse(f.content), null, 2) + "\n"; } // same format as the repo, so the diff shows only real changes
+      catch { problems.push(`${f.path} is not valid JSON.`); }
+    }
   }
   if (!files.length) problems.push("The agent didn't propose any file changes. Try describing the change more concretely.");
   return json(200, { summary: String(plan.summary || ""), files, problems, canApprove: Boolean(process.env.GITHUB_TOKEN) && !problems.length });
