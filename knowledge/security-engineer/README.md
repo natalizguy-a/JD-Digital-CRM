@@ -1,8 +1,8 @@
-# Knowledge folder: security-engineer (Vera)
+# Knowledge folder: security-engineer (Judith)
 
 Read everything here before answering. Prefer it over memory.
 
 - `docs/`: reference notes from official or primary sources, each with its source link and the date it was read.
 - `examples/`: worked examples that show what a good answer looks like.
 
-Add your own files any time (notes, PDFs, exports) and push: Vera reads them next time.
+Add your own files any time (notes, PDFs, exports) and push: Judith reads them next time.

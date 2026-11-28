@@ -4,9 +4,9 @@ This repo contains **JD Digital CRM** (a React PWA on Netlify with Supabase logi
 
 ## The team
 - `.claude/agents/` (21 agents; roster in `docs/expert-roster.md`), `.claude/skills/` (26 shared skills), `knowledge/<agent>/` (sourced notes and examples), `docs/agent-brains.md` (models and personalities).
-- Talk to **`@agent-orchestrator` (Kai)**. He plans work in **waves** and **runs independent experts in parallel**: every expert whose inputs are ready starts at the same time. He waits only when one expert needs another's output, passes results between experts, and has them **review each other** (security, QA, accessibility) before accepting work.
+- Talk to **`@agent-orchestrator` (Elijah)**. He plans work in **waves** and **runs independent experts in parallel**: every expert whose inputs are ready starts at the same time. He waits only when one expert needs another's output, passes results between experts, and has them **review each other** (security, QA, accessibility) before accepting work.
 - **Agents hand work to each other through the orchestrator** (`HANDOFF → <agent>: …`); they never call each other directly.
-- **`agent-builder` (Theo)** is the meta agent that adds or improves agents and skills.
+- **`agent-builder` (Nathan)** is the meta agent that adds or improves agents and skills.
 
 ## Rules
 - Read `docs/` first (start at `docs/README.md`). Security rules: `docs/07-security.md`.
