@@ -18,13 +18,13 @@ export default async (req) => {
   const key = `${body.town}|${body.category}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.t < TTL) return json(200, { results: hit.results, cached: true });
-  // Ask all mirrors at once and use the first good answer (Netlify allows ~30 s per request).
+  // Ask all mirrors at once and use the first good answer (each mirror gets 9 s so the function always answers in time).
   const ask = async (url) => {
     const res = await fetch(url, {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "JD-Digital-CRM/1.0 (https://jd-digital-crm.netlify.app)" },
       body: "data=" + encodeURIComponent(query),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(9000),
     });
     if (!res.ok) throw new Error(`${new URL(url).host} ${res.status}`);
     const data = await res.json();
