@@ -24,7 +24,7 @@
 | Thomas (QA, live test) | "Failed to fetch" when the browser called Overpass directly | Moved the search to `/api/find` (server-side, User-Agent, mirrors, 6-hour cache); test added |
 | Shira (AI) | Model could invent contact names | Prompts restricted to the lead's own data; unknowns become [placeholders] |
 
-## What still needs a human (Natalie)
+## What still needs a human (Natali)
 1. Paste `GROQ_API_KEY` in Netlify (free key).
 2. Google sign-in: create the Google OAuth client and paste the Client ID / Secret into Supabase.
 3. Sign up once in the live app, then run `supabase/manual/promote-super-admin.sql`.

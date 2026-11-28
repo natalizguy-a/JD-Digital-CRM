@@ -1,7 +1,7 @@
 # 01 · Use case, funnel and daily workflow
 
 ## Who uses it
-**Natalie, founder of JD Digital Marketing** (Google Ads, Meta lead generation, social media management, SEO, analytics), based in Cambridge, MA. She needs one place to find prospects, decide whom to call first, remember every conversation, and show clients their campaign results.
+**Natali, founder of JD Digital Marketing** (Google Ads, Meta lead generation, social media management, SEO, analytics), based in Cambridge, MA. She needs one place to find prospects, decide whom to call first, remember every conversation, and show clients their campaign results.
 
 ## Segments (Cambridge first, then Greater Boston)
 | Segment key | Who | Best first offer |
@@ -29,9 +29,9 @@ Need signal 0–4 (open job, no ads, weak reviews / social, seasonal deadline) +
 4. Weekly: **Find businesses** (new local prospects) and the **Dashboard** (funnel conversion, won value, campaign cost per lead).
 
 ## Compliance built in
-Commercial emails need honest headers, a postal address and an opt-out (CAN-SPAM); the email generator adds them. No automated sending: the app drafts, Natalie sends.
+Commercial emails need honest headers, a postal address and an opt-out (CAN-SPAM); the email generator adds them. No automated sending: the app drafts, Natali sends.
 
 ## Sources
-- JD Digital Marketing services and target segments: Natalie's brief, 2026-11-27 (decision-log.md).
+- JD Digital Marketing services and target segments: Natali's brief, 2026-11-27 (decision-log.md).
 - FTC CAN-SPAM guide: https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business (read 2026-11-27).
 - Massachusetts camps licensed by local boards of health: https://www.mass.gov/info-details/recreational-camps (read 2026-11-27).

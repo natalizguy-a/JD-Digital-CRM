@@ -4,7 +4,7 @@ Every agent is a Claude Code project subagent in `.claude/agents/`, with its own
 
 | # | Agent | Title | Domain | One-line job | Extra skills (beyond the 4 common ones) |
 |---|---|---|---|---|---|
-| A01 | `orchestrator` | **Orchestrator: Engineering Lead** | Leadership | The one agent Natalie talks to. | expert-routing, peer-review |
+| A01 | `orchestrator` | **Orchestrator: Engineering Lead** | Leadership | The one agent Natali talks to. | expert-routing, peer-review |
 | A02 | `agent-builder` | **Agent Builder (meta agent)** | Team building | Meta agent that builds, fixes and improves the other agents and skills, and keeps the roster and brains table in sync.. | agent-authoring, skill-authoring |
 | A03 | `crm-product-manager` | **CRM Product Manager** | Product | Owns what the CRM does: user stories, acceptance criteria, scope of v1 vs later, and the morning workflow (Today → call → log → next step).. | user-stories |
 | A04 | `software-architect` | **Software Architect** | Architecture | Designs the system: React PWA on Netlify, Supabase Auth + Postgres with RLS, Netlify Functions for AI and GitHub, Overpass from the browser. | architecture-decisions, secure-by-design |

@@ -9,7 +9,7 @@ Answer as a short engineering memo.
 
 ## Steps
 
-**Answer** → **Details** (files, code, diagram) → **Risks** → **Decisions for Natalie** (max 3). Sign with your name and title.
+**Answer** → **Details** (files, code, diagram) → **Risks** → **Decisions for Natali** (max 3). Sign with your name and title.
 
 ## Used by
 

@@ -17,7 +17,7 @@ Browser/PWA ──supabase-js──► Supabase Auth + Postgres (RLS)
 ```
 Folders: `web/src/pages`, `web/src/lib` (core logic, overpass, supabase), `web/src/content/copy.json` (texts agents may edit), `web/netlify/functions` (ai, agents, propose, file, approve, status), `web/netlify/lib` (auth, groq, github), `supabase/migrations`, `supabase/manual`.
 Risks: (1) a normal user calling privileged functions → server-side `super_admin` check on every call; (2) free-tier limits → compact prompts, streaming, model fallback, Overpass results saved; (3) data leaks → RLS on every table plus a two-user test.
-**Decision for Natalie:** keep all CRM screens behind login. ✔ Accepted.
+**Decision for Natali:** keep all CRM screens behind login. ✔ Accepted.
 
 ## 2. API expert (Joshua): "Show me real data"
 
@@ -30,7 +30,7 @@ Risks: (1) a normal user calling privileged functions → server-side `super_adm
 out center tags 60;
 ```
 Fields: `name`, `addr:housenumber` + `addr:street`, `addr:city`, `website` / `contact:website`, `phone` / `contact:phone`; `type/id` becomes `osm_id` (de-duplication). Fair use: regular app use should stay around 100 queries a day across all users, so one search at a time and results are saved as leads. Attribution: "© OpenStreetMap contributors".
-**Gap found:** many places have no website or phone in OSM → the lead form asks Natalie to add the decision-maker from the organization's own site. ✔ Built.
+**Gap found:** many places have no website or phone in OSM → the lead form asks Natali to add the decision-maker from the organization's own site. ✔ Built.
 
 ## 3. Security expert (Judith): "Who can change my app?"
 

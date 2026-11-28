@@ -1,6 +1,6 @@
 # Research pack: JD Digital CRM
 
-**The app in one sentence:** a mobile-friendly CRM (installable as a PWA) where Natalie, founder of JD Digital Marketing, finds local businesses and organizations in Cambridge and Greater Boston, qualifies them, tracks every lead through a sales funnel, logs calls and emails, gets AI-written call scripts and first messages, and tracks client campaigns and organic social posts, so she can start calling prospects tomorrow morning. It also has an **Agents page** where the super admin talks to the software team that built it, and approves changes that redeploy the live app.
+**The app in one sentence:** a mobile-friendly CRM (installable as a PWA) where Natali, founder of JD Digital Marketing, finds local businesses and organizations in Cambridge and Greater Boston, qualifies them, tracks every lead through a sales funnel, logs calls and emails, gets AI-written call scripts and first messages, and tracks client campaigns and organic social posts, so she can start calling prospects tomorrow morning. It also has an **Agents page** where the super admin talks to the software team that built it, and approves changes that redeploy the live app.
 
 | # | File | Topic |
 |---|---|---|
