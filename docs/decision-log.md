@@ -10,3 +10,4 @@
 | 2026-11-27 | No automatic sending of emails or messages: the app drafts, Natalie sends | Team (compliance) |
 | 2026-11-27 | Overpass fair use: one search at a time, results saved as leads, de-duplicated by OSM id | Team |
 | 2026-11-27 | Deploy Previews off | Team |
+| 2026-11-27 | Brand colors: jade-stone greens (deep jade #0d4a3a, jade #00a86b, buttons #00875a), all text at WCAG AA contrast | Natalie |
