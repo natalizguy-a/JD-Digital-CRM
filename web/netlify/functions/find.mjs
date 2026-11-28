@@ -11,7 +11,7 @@ const cache = new Map();
 const TTL = 6 * 3600 * 1000;
 
 export default async (req) => {
-  const { body, error } = await guard(req, { needAi: false, limit: 30 });
+  const { body, error } = await guard(req, { needAi: false, limit: 90 });
   if (error) return error;
   let query;
   try { query = buildQuery(body.town, body.category); } catch (e) { return json(400, { error: e.message }); }
