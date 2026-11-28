@@ -18,7 +18,7 @@ const csv = toCSV([{ organization: 'Acme, "Inc"', notes: "line1\nline2" }], ["or
 assert.deepEqual(parseCSV(csv), [{ organization: 'Acme, "Inc"', notes: "line1\nline2" }]);
 const d = lineDiff("a\nb\nc", "a\nB\nc");
 assert.deepEqual(d.map((x) => x.type + x.text), [" a", "-b", "+B", " c"]);
-assert.ok(buildQuery("Cambridge", "camps").includes('leisure"="summer_camp'));
+assert.ok(buildQuery("Cambridge", "camps").includes('leisure"="summer_camp"](42.352,-71.161,42.404,-71.064)'));
 assert.throws(() => buildQuery("Cambridge\"];out;", "camps"), /Unknown town/);
 assert.equal(STAGES.length, 7);
 console.log("All logic tests passed.");

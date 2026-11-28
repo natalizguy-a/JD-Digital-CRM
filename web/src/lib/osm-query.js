@@ -10,10 +10,24 @@ export const CATEGORIES = {
   food: { label: "Restaurants & cafés", segment: "local-business", q: ['nwr["amenity"="restaurant"]', 'nwr["amenity"="cafe"]'] },
   offices: { label: "Offices & tech companies", segment: "startup-tech", q: ['nwr["office"="company"]', 'nwr["office"="it"]'] },
 };
-export const TOWNS = ["Cambridge", "Somerville", "Boston", "Brookline", "Newton", "Watertown", "Arlington", "Medford", "Belmont", "Waltham"];
+// Bounding boxes (south, west, north, east): a bbox query is much faster than a boundary-area query.
+export const BBOX = {
+  Cambridge: [42.352, -71.161, 42.404, -71.064],
+  Somerville: [42.373, -71.135, 42.418, -71.072],
+  Boston: [42.330, -71.120, 42.375, -71.040],
+  Brookline: [42.294, -71.178, 42.353, -71.105],
+  Newton: [42.283, -71.270, 42.368, -71.157],
+  Watertown: [42.352, -71.207, 42.385, -71.157],
+  Arlington: [42.395, -71.204, 42.437, -71.135],
+  Medford: [42.396, -71.143, 42.448, -71.071],
+  Belmont: [42.377, -71.201, 42.414, -71.155],
+  Waltham: [42.351, -71.272, 42.418, -71.208],
+};
+export const TOWNS = Object.keys(BBOX);
 
 export function buildQuery(town, catKey) {
   const cat = CATEGORIES[catKey];
-  if (!cat || !TOWNS.includes(town)) throw new Error("Unknown town or category.");
-  return `[out:json][timeout:25];area["name"="${town}"]["boundary"="administrative"]["admin_level"="8"]->.a;(${cat.q.map((x) => `${x}(area.a);`).join("")});out center tags 60;`;
+  if (!cat || !BBOX[town]) throw new Error("Unknown town or category.");
+  const bb = BBOX[town].join(",");
+  return `[out:json][timeout:12];(${cat.q.map((x) => `${x}(${bb});`).join("")});out center tags 60;`;
 }

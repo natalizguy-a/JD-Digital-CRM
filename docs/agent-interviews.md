@@ -25,9 +25,8 @@ Risks: (1) a normal user calling privileged functions → server-side `super_adm
 
 **Answer (summary):**
 ```
-[out:json][timeout:25];
-area["name"="Cambridge"]["boundary"="administrative"]["admin_level"="8"]->.a;
-(nwr["leisure"="summer_camp"](area.a);nwr["amenity"="community_centre"](area.a););
+[out:json][timeout:12];
+(nwr["leisure"="summer_camp"](42.352,-71.161,42.404,-71.064);nwr["amenity"="community_centre"](42.352,-71.161,42.404,-71.064););
 out center tags 60;
 ```
 Fields: `name`, `addr:housenumber` + `addr:street`, `addr:city`, `website` / `contact:website`, `phone` / `contact:phone`; `type/id` becomes `osm_id` (de-duplication). Fair use: regular app use should stay around 100 queries a day across all users, so one search at a time and results are saved as leads. Attribution: "© OpenStreetMap contributors".

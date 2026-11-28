@@ -18,22 +18,28 @@ export default async (req) => {
   const key = `${body.town}|${body.category}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.t < TTL) return json(200, { results: hit.results, cached: true });
+  // Ask all mirrors at once and use the first good answer (Netlify allows ~30 s per request).
+  const ask = async (url) => {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "JD-Digital-CRM/1.0 (https://jd-digital-crm.netlify.app)" },
+      body: "data=" + encodeURIComponent(query),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`${new URL(url).host} ${res.status}`);
+    const data = await res.json();
+    if (data.remark && !data.elements?.length) throw new Error(`${new URL(url).host}: ${data.remark.slice(0, 80)}`);
+    return data;
+  };
   let lastErr = "";
-  for (const url of MIRRORS) {
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "JD-Digital-CRM/1.0 (https://jd-digital-crm.netlify.app)" },
-        body: "data=" + encodeURIComponent(query),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!res.ok) { lastErr = `${new URL(url).host} ${res.status}`; continue; }
-      const data = await res.json();
-      const seg = CATEGORIES[body.category].segment;
-      const results = (data.elements || []).filter((e) => e.tags?.name).map((e) => osmToLead(e, body.town, seg));
-      cache.set(key, { t: Date.now(), results });
-      return json(200, { results });
-    } catch (e) { lastErr = `${new URL(url).host}: ${e.message}`; }
+  try {
+    const data = await Promise.any(MIRRORS.map(ask));
+    const seg = CATEGORIES[body.category].segment;
+    const results = (data.elements || []).filter((e) => e.tags?.name).map((e) => osmToLead(e, body.town, seg));
+    cache.set(key, { t: Date.now(), results });
+    return json(200, { results });
+  } catch (e) {
+    lastErr = (e.errors || [e]).map((x) => x.message).join("; ");
   }
   return json(502, { error: `OpenStreetMap is busy right now. Try again in a minute. (${lastErr})` });
 };

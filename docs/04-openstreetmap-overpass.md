@@ -7,12 +7,13 @@ It is a read-only API over OpenStreetMap data, free, with no key or sign-up. The
 `POST https://overpass-api.de/api/interpreter` with `data=<Overpass QL>`.
 
 ```
-[out:json][timeout:25];
-area["name"="Cambridge"]["boundary"="administrative"]["admin_level"="8"]->.a;
-( nwr["amenity"="school"](area.a); nwr["amenity"="kindergarten"](area.a); );
+[out:json][timeout:12];
+( nwr["amenity"="school"](42.352,-71.161,42.404,-71.064); nwr["amenity"="kindergarten"](42.352,-71.161,42.404,-71.064); );
 out center tags 60;
 ```
 - `out center` gives a point for ways / relations; `tags` returns name, `addr:*`, `website`, `phone`, `contact:*`.
+
+Each town uses a bounding box (south, west, north, east): much faster than an area-by-name query, which timed out on Netlify's 30-second function limit in live testing. All mirrors are asked in parallel and the first good answer wins.
 
 ## Category map used by the app
 | App category | OSM tags | CRM segment |
